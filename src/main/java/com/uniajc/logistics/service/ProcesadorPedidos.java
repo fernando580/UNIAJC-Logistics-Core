@@ -1,3 +1,4 @@
+
 package com.uniajc.logistics.service;
 
 import com.uniajc.logistics.chain.ResultadoValidacion;
@@ -11,6 +12,7 @@ import com.uniajc.logistics.strategy.EstrategiaEnvio;
 import com.uniajc.logistics.strategy.ServicioEnvio;
 
 import java.math.BigDecimal;
+import java.util.Objects;
 
 public class ProcesadorPedidos {
 
@@ -20,24 +22,26 @@ public class ProcesadorPedidos {
     private final PedidoObservable notificaciones;
     private final InvocadorPedido invocador;
 
+    private Pedido pedidoActual;
+
     public ProcesadorPedidos(
             ValidadorPedido cadenaValidacion,
             ContextoPedido contextoPedido,
             ServicioEnvio servicioEnvio,
             PedidoObservable notificaciones) {
 
-        this.cadenaValidacion = cadenaValidacion;
-        this.contextoPedido = contextoPedido;
-        this.servicioEnvio = servicioEnvio;
-        this.notificaciones = notificaciones;
+        this.cadenaValidacion = Objects.requireNonNull(cadenaValidacion);
+        this.contextoPedido = Objects.requireNonNull(contextoPedido);
+        this.servicioEnvio = Objects.requireNonNull(servicioEnvio);
+        this.notificaciones = Objects.requireNonNull(notificaciones);
         this.invocador = new InvocadorPedido();
 
-        this.contextoPedido.establecerNotificaciones(
-                notificaciones
-        );
+        this.contextoPedido.establecerNotificaciones(notificaciones);
     }
 
     public ResultadoValidacion procesar(Pedido pedido) {
+
+        Objects.requireNonNull(pedido, "El pedido es obligatorio");
 
         ResultadoValidacion resultado =
                 cadenaValidacion.validar(pedido);
@@ -46,9 +50,14 @@ public class ProcesadorPedidos {
             return resultado;
         }
 
+        pedidoActual = pedido;
         contextoPedido.pagar();
 
         return resultado;
+    }
+
+    public Pedido obtenerPedidoActual() {
+        return pedidoActual;
     }
 
     public void prepararPedido() {
@@ -56,9 +65,7 @@ public class ProcesadorPedidos {
     }
 
     public void enviarPedido() {
-
         contextoPedido.enviar();
-
         invocador.bloquearDeshacer();
     }
 
@@ -73,14 +80,7 @@ public class ProcesadorPedidos {
     public void cambiarEstrategiaEnvio(
             EstrategiaEnvio nuevaEstrategia) {
 
-        if (!"Pendiente".equals(
-                contextoPedido.obtenerNombreEstado())) {
-
-            throw new IllegalStateException(
-                    "El tipo de envio solo se puede cambiar antes del pago"
-            );
-        }
-
+        contextoPedido.validarCambioEstrategiaEnvio();
         servicioEnvio.cambiarEstrategia(nuevaEstrategia);
     }
 

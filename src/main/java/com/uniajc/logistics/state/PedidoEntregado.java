@@ -42,4 +42,11 @@ public class PedidoEntregado implements EstadoPedido {
     public String obtenerNombre() {
         return "Entregado";
     }
+
+    @Override
+    public void validarCambioEstrategiaEnvio() {
+        throw new IllegalStateException(
+                "No se puede cambiar el envío de un pedido entregado."
+        );
+    }
 }

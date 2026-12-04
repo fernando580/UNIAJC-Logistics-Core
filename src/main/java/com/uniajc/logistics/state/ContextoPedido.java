@@ -1,9 +1,11 @@
+
 package com.uniajc.logistics.state;
 
 import com.uniajc.logistics.observer.CambioEstadoPedido;
 import com.uniajc.logistics.observer.PedidoObservable;
 
 import java.time.LocalDateTime;
+import java.util.Objects;
 
 public class ContextoPedido {
 
@@ -21,16 +23,18 @@ public class ContextoPedido {
     public void establecerNotificaciones(
             PedidoObservable notificaciones) {
 
-        if (notificaciones == null) {
-            throw new IllegalArgumentException(
-                    "El sistema de notificaciones es obligatorio"
-            );
-        }
-
-        this.notificaciones = notificaciones;
+        this.notificaciones = Objects.requireNonNull(
+                notificaciones,
+                "El sistema de notificaciones es obligatorio"
+        );
     }
 
     public void cambiarEstado(EstadoPedido nuevoEstado) {
+
+        Objects.requireNonNull(
+                nuevoEstado,
+                "El nuevo estado es obligatorio"
+        );
 
         String estadoAnterior = estado.obtenerNombre();
 
@@ -59,11 +63,16 @@ public class ContextoPedido {
 
     public void pagar() {
 
+        CambioEstadoPedido cambioAnterior =
+                ultimoCambioEstado;
+
         estado.pagar(this);
 
-        notificaciones.notificarPedidoPagado(
-                ultimoCambioEstado
-        );
+        if (ultimoCambioEstado != cambioAnterior) {
+            notificaciones.notificarPedidoPagado(
+                    ultimoCambioEstado
+            );
+        }
     }
 
     public void preparar() {
@@ -80,5 +89,9 @@ public class ContextoPedido {
 
     public void cancelar() {
         estado.cancelar(this);
+    }
+
+    public void validarCambioEstrategiaEnvio() {
+        estado.validarCambioEstrategiaEnvio();
     }
 }

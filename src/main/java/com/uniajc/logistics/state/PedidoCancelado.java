@@ -42,4 +42,11 @@ public class PedidoCancelado implements EstadoPedido {
     public String obtenerNombre() {
         return "Cancelado";
     }
+
+    @Override
+    public void validarCambioEstrategiaEnvio() {
+        throw new IllegalStateException(
+                "No se puede cambiar el envío de un pedido cancelado."
+        );
+    }
 }

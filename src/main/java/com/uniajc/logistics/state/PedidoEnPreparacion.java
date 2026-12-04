@@ -1,6 +1,8 @@
 
 package com.uniajc.logistics.state;
 
+import java.util.Objects;
+
 public class PedidoEnPreparacion implements EstadoPedido {
 
     @Override
@@ -19,7 +21,11 @@ public class PedidoEnPreparacion implements EstadoPedido {
 
     @Override
     public void enviar(ContextoPedido pedido) {
+
+        Objects.requireNonNull(pedido, "El pedido es obligatorio");
+
         System.out.println("El pedido ha sido enviado.");
+
         pedido.cambiarEstado(new PedidoEnviado());
     }
 
@@ -32,12 +38,23 @@ public class PedidoEnPreparacion implements EstadoPedido {
 
     @Override
     public void cancelar(ContextoPedido pedido) {
-        System.out.println("El pedido en preparación ha sido cancelado.");
+
+        Objects.requireNonNull(pedido, "El pedido es obligatorio");
+
+        System.out.println(
+                "El pedido en preparación ha sido cancelado."
+        );
+
         pedido.cambiarEstado(new PedidoCancelado());
     }
 
     @Override
     public String obtenerNombre() {
         return "En preparación";
+    }
+
+    @Override
+    public void validarCambioEstrategiaEnvio() {
+        // El pedido en preparación permite cambiar el tipo de envío.
     }
 }

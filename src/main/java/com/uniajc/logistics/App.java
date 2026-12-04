@@ -175,11 +175,14 @@ public class App {
                         int tipoEnvio = leerNumero(scanner);
 
                         Map<Integer, EstrategiaEnvio> estrategias =
-                                Map.of(
-                                        1, new EnvioEstandar(),
-                                        2, new EnvioExpres(),
-                                        3, new EnvioInternacional()
-                                );
+        Map.of(
+                1, new EnvioEstandar(),
+                2, new EnvioExpres(
+                        new BigDecimal("10000"),
+                        new BigDecimal("2000")
+                ),
+                3, new EnvioInternacional()
+        );
 
                         EstrategiaEnvio seleccionada =
                                 estrategias.get(tipoEnvio);

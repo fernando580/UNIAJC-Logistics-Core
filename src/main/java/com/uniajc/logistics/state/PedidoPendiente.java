@@ -1,11 +1,17 @@
 
 package com.uniajc.logistics.state;
 
+import java.util.Objects;
+
 public class PedidoPendiente implements EstadoPedido {
 
     @Override
     public void pagar(ContextoPedido pedido) {
+
+        Objects.requireNonNull(pedido, "El pedido es obligatorio");
+
         System.out.println("El pedido ha sido pagado.");
+
         pedido.cambiarEstado(new PedidoPagado());
     }
 
@@ -32,12 +38,21 @@ public class PedidoPendiente implements EstadoPedido {
 
     @Override
     public void cancelar(ContextoPedido pedido) {
+
+        Objects.requireNonNull(pedido, "El pedido es obligatorio");
+
         System.out.println("El pedido ha sido cancelado.");
+
         pedido.cambiarEstado(new PedidoCancelado());
     }
 
     @Override
     public String obtenerNombre() {
         return "Pendiente";
+    }
+
+    @Override
+    public void validarCambioEstrategiaEnvio() {
+        // El pedido pendiente permite cambiar el tipo de envío.
     }
 }

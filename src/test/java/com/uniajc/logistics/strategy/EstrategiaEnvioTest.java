@@ -14,19 +14,26 @@ class EstrategiaEnvioTest {
                 new ServicioEnvio(new EnvioEstandar());
 
         assertEquals(
-                new BigDecimal("10000"),
+                0,
                 servicio.calcularCosto(BigDecimal.ZERO)
+                        .compareTo(new BigDecimal("10000"))
         );
     }
 
     @Test
     void envioExpresDebeCostarVeinteMil() {
         ServicioEnvio servicio =
-                new ServicioEnvio(new EnvioExpres());
+                new ServicioEnvio(
+                        new EnvioExpres(
+                                new BigDecimal("10000"),
+                                new BigDecimal("2000")
+                        )
+                );
 
         assertEquals(
-                new BigDecimal("20000"),
+                0,
                 servicio.calcularCosto(BigDecimal.ZERO)
+                        .compareTo(new BigDecimal("20000"))
         );
     }
 
@@ -36,8 +43,9 @@ class EstrategiaEnvioTest {
                 new ServicioEnvio(new EnvioInternacional());
 
         assertEquals(
-                new BigDecimal("50000"),
+                0,
                 servicio.calcularCosto(BigDecimal.ZERO)
+                        .compareTo(new BigDecimal("50000"))
         );
     }
 
@@ -46,13 +54,22 @@ class EstrategiaEnvioTest {
         ServicioEnvio servicio =
                 new ServicioEnvio(new EnvioEstandar());
 
-        servicio.cambiarEstrategia(new EnvioExpres());
-
-        assertEquals(
-                new BigDecimal("20000"),
-                servicio.calcularCosto(BigDecimal.ZERO)
+        servicio.cambiarEstrategia(
+                new EnvioExpres(
+                        new BigDecimal("10000"),
+                        new BigDecimal("2000")
+                )
         );
 
-        assertEquals("Envío exprés", servicio.obtenerTipoEnvio());
+        assertEquals(
+                0,
+                servicio.calcularCosto(BigDecimal.ZERO)
+                        .compareTo(new BigDecimal("20000"))
+        );
+
+        assertEquals(
+                "Envío exprés",
+                servicio.obtenerTipoEnvio()
+        );
     }
 }

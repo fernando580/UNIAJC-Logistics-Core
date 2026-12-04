@@ -5,9 +5,23 @@ import java.math.BigDecimal;
 
 public class EnvioExpres implements EstrategiaEnvio {
 
+    private final BigDecimal tarifaBase;
+    private final BigDecimal cargoPrioridad;
+
+    public EnvioExpres(
+            BigDecimal tarifaBase,
+            BigDecimal cargoPrioridad) {
+
+        this.tarifaBase = tarifaBase;
+        this.cargoPrioridad = cargoPrioridad;
+    }
+
     @Override
     public BigDecimal calcularCosto(BigDecimal montoPedido) {
-        return new BigDecimal("20000");
+
+        return tarifaBase
+                .multiply(new BigDecimal("1.8"))
+                .add(cargoPrioridad);
     }
 
     @Override

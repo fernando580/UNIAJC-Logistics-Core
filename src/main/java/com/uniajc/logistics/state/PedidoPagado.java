@@ -1,6 +1,8 @@
 
 package com.uniajc.logistics.state;
 
+import java.util.Objects;
+
 public class PedidoPagado implements EstadoPedido {
 
     @Override
@@ -12,7 +14,11 @@ public class PedidoPagado implements EstadoPedido {
 
     @Override
     public void preparar(ContextoPedido pedido) {
+
+        Objects.requireNonNull(pedido, "El pedido es obligatorio");
+
         System.out.println("El pedido está en preparación.");
+
         pedido.cambiarEstado(new PedidoEnPreparacion());
     }
 
@@ -32,12 +38,21 @@ public class PedidoPagado implements EstadoPedido {
 
     @Override
     public void cancelar(ContextoPedido pedido) {
+
+        Objects.requireNonNull(pedido, "El pedido es obligatorio");
+
         System.out.println("El pedido pagado ha sido cancelado.");
+
         pedido.cambiarEstado(new PedidoCancelado());
     }
 
     @Override
     public String obtenerNombre() {
         return "Pagado";
+    }
+
+    @Override
+    public void validarCambioEstrategiaEnvio() {
+        // El pedido pagado permite cambiar el tipo de envío.
     }
 }

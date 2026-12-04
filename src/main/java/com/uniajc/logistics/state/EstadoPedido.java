@@ -14,5 +14,10 @@ public interface EstadoPedido {
     void cancelar(ContextoPedido pedido);
 
     String obtenerNombre();
-}
 
+    default void validarCambioEstrategiaEnvio() {
+        throw new IllegalStateException(
+                "El tipo de envio solo se puede cambiar antes del pago"
+        );
+    }
+}
